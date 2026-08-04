@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<!-- saved from url=(0121)file:///C:/Users/senni/Downloads/%E7%B5%84%E7%B9%94%E5%9B%B3%E3%83%86%E3%83%B3%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88_2.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>組織図ひな型</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root{
+  --bg:#14293B;
+  --paper:#1C3448;
+  --paper-hover:#213C52;
+  --line:#5B8FA3;
+  --line-dim:#3C5A6B;
+  --ink:#EAF1F0;
+  --ink-dim:#93AFBC;
+  --accent:#CC935A;
+  --accent-dim:#8A6440;
+  --danger:#D9767C;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family:'Noto Sans JP','Zen Kaku Gothic New',sans-serif;
+  color:var(--ink);
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+
+.app{max-width:1400px;margin:0 auto;padding:32px 32px 60px;}
+
+/* ---------- title block ---------- */
+.header{
+  display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;
+  gap:20px;border-bottom:2px solid var(--line);padding-bottom:18px;margin-bottom:8px;
+}
+.header-left{display:flex;flex-direction:column;gap:6px;}
+.title-en{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--ink-dim);text-transform:uppercase;}
+.title-jp{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:30px;letter-spacing:.02em;}
+.company-name{
+  font-size:15px;color:var(--ink-dim);outline:none;border-bottom:1px dashed transparent;
+  padding:2px 0;max-width:420px;
+}
+.company-name:focus{border-bottom-color:var(--accent);color:var(--ink);}
+
+.title-block{
+  display:flex;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-dim);
+  border:1px solid var(--line);border-radius:4px;overflow:hidden;
+}
+.title-block .cell{padding:7px 14px;border-left:1px solid var(--line);}
+.title-block .cell:first-child{border-left:none;}
+.title-block .cell b{display:block;color:var(--ink);font-weight:700;font-size:12px;margin-top:3px;font-family:'Noto Sans JP',sans-serif;}
+
+.note{font-size:12px;color:var(--ink-dim);margin:14px 0 22px;}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;gap:10px;margin-bottom:22px;}
+.tool-btn{
+  font-family:'Noto Sans JP',sans-serif;font-size:12px;color:var(--ink-dim);
+  background:transparent;border:1px solid var(--line);border-radius:4px;
+  padding:8px 14px;cursor:pointer;
+}
+.tool-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ---------- chart area ---------- */
+.chart-scroll{
+  overflow:auto;border:1px solid var(--line-dim);border-radius:6px;
+  padding:50px 60px;background:rgba(0,0,0,0.12);
+}
+.chart-inner{position:relative;display:inline-block;}
+svg.connectors{position:absolute;top:0;left:0;z-index:1;pointer-events:none;}
+.connector-path{stroke:var(--line);fill:none;stroke-width:1.75;}
+.connector-joint{fill:var(--accent);}
+
+.tree-item{position:relative;}
+.node-row{display:flex;align-items:center;position:relative;z-index:2;}
+
+.node-box{
+  background:var(--paper);border:1px solid var(--line-dim);border-radius:6px;
+  padding:14px 16px;width:230px;flex:0 0 auto;position:relative;
+  box-shadow:0 3px 10px rgba(0,0,0,0.28);
+}
+.node-box.ceo-box{border:2px solid var(--accent);width:220px;}
+
+.node-code{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-bottom:6px;}
+
+.box-name{
+  font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:16px;
+  outline:none;border-bottom:1px dashed transparent;padding-bottom:3px;margin-bottom:4px;
+}
+.box-name:focus{border-bottom-color:var(--accent);}
+
+.ceo-name{
+  font-size:13px;color:var(--ink-dim);outline:none;border-bottom:1px dashed transparent;padding:2px 0;
+}
+.ceo-name:focus{border-bottom-color:var(--accent);color:var(--ink);}
+
+.section-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;
+  color:var(--ink-dim);text-transform:uppercase;margin:12px 0 6px;
+}
+
+ul.member-list,ul.role-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;}
+ul.member-list li,ul.role-list li{display:flex;align-items:center;gap:6px;font-size:13px;}
+ul.role-list li::before{content:'▹';color:var(--accent);font-size:11px;flex:0 0 auto;}
+
+li span[contenteditable]{flex:1;outline:none;border-bottom:1px dashed transparent;padding:1px 0;min-width:10px;}
+li span[contenteditable]:focus{border-bottom-color:var(--accent);}
+
+.remove-item{background:none;border:none;color:var(--ink-dim);cursor:pointer;font-size:14px;opacity:.45;padding:0 2px;line-height:1;}
+.remove-item:hover{opacity:1;color:var(--danger);}
+
+.add-member,.add-role{
+  background:none;border:1px dashed var(--line-dim);color:var(--ink-dim);
+  font-family:'Noto Sans JP',sans-serif;font-size:11px;padding:5px 9px;border-radius:4px;
+  cursor:pointer;margin-top:8px;align-self:flex-start;
+}
+.add-member:hover,.add-role:hover{border-color:var(--accent);color:var(--accent);}
+
+.box-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--line-dim);padding-top:10px;}
+.box-actions button{
+  font-family:'Noto Sans JP',sans-serif;font-size:11px;padding:5px 8px;border-radius:4px;
+  cursor:pointer;border:1px solid var(--line-dim);background:transparent;color:var(--ink-dim);
+}
+.box-actions .add-sibling:hover,.box-actions .add-child:hover{border-color:var(--accent);color:var(--accent);}
+.box-actions .delete-node:hover{border-color:var(--danger);color:var(--danger);}
+
+.node-children{display:flex;flex-direction:column;justify-content:center;gap:34px;margin-left:72px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="header-left">
+      <div class="title-en">organization chart</div>
+      <div class="title-jp">組織図</div>
+      <div class="company-name" contenteditable="true">株式会社サンプル</div>
+    </div>
+    <div class="title-block">
+      <div class="cell">作成日<b id="doc-date">2026/8/4</b></div>
+      <div class="cell">REV<b>01</b></div>
+      <div class="cell">承認<b contenteditable="true">未承認</b></div>
+    </div>
+  </div>
+
+  <div class="note">各ボックスの部署名・所属員・役割はクリックして自由に編集できます。「＋」ボタンで部署の追加、「✕」で削除ができます。</div>
+
+  <div class="toolbar">
+    <button class="tool-btn" id="reset-btn" type="button">テンプレートをリセット</button>
+  </div>
+
+  <div class="chart-scroll">
+    <div class="chart-inner" id="chart-inner">
+      <svg class="connectors" id="connectors" width="896" height="1156" viewBox="0 0 896 1156"><path d="M 220 577.9999847412109 C 256.00000762939453 577.9999847412109, 256.00000762939453 181.33334350585938, 292.00001525878906 181.33334350585938" class="connector-path"></path><circle cx="220" cy="577.9999847412109" r="3" class="connector-joint"></circle><circle cx="292.00001525878906" cy="181.33334350585938" r="3" class="connector-joint"></circle><path d="M 220 577.9999847412109 C 256.00000762939453 577.9999847412109, 256.00000762939453 578.0000305175781, 292.00001525878906 578.0000305175781" class="connector-path"></path><circle cx="220" cy="577.9999847412109" r="3" class="connector-joint"></circle><circle cx="292.00001525878906" cy="578.0000305175781" r="3" class="connector-joint"></circle><path d="M 220 577.9999847412109 C 256.00000762939453 577.9999847412109, 256.00000762939453 974.6666564941406, 292.00001525878906 974.6666564941406" class="connector-path"></path><circle cx="220" cy="577.9999847412109" r="3" class="connector-joint"></circle><circle cx="292.00001525878906" cy="974.6666564941406" r="3" class="connector-joint"></circle><path d="M 522.0000152587891 578.0000305175781 C 558.0000152587891 578.0000305175781, 558.0000152587891 578.0000305175781, 594.0000152587891 578.0000305175781" class="connector-path"></path><circle cx="522.0000152587891" cy="578.0000305175781" r="3" class="connector-joint"></circle><circle cx="594.0000152587891" cy="578.0000305175781" r="3" class="connector-joint"></circle></svg>
+      <!-- tree injected by JS -->
+    <div class="tree-item root"><div class="node-row"><div class="node-box ceo-box"><div class="node-code">TOP</div><div class="box-name" contenteditable="true">代表取締役</div><div class="section-label">氏名 / name</div><div class="ceo-name" contenteditable="true">氏名を入力</div><div class="box-actions"><button class="add-child" type="button">＋ 部署を追加</button></div></div><div class="node-children"><div class="tree-item"><div class="node-row"><div class="node-box dept-box"><div class="node-code">D-01</div><div class="box-name" contenteditable="true">営業部</div><div class="section-label">所属員 / members</div><ul class="member-list"><li><span contenteditable="true">氏名を入力</span><button class="remove-item" type="button" title="削除">×</button></li></ul><button class="add-member" type="button">＋ 所属員を追加</button><div class="section-label">役割 / roles</div><ul class="role-list"><li><span contenteditable="true">新規顧客の開拓</span><button class="remove-item" type="button" title="削除">×</button></li><li><span contenteditable="true">既存顧客のフォロー</span><button class="remove-item" type="button" title="削除">×</button></li></ul><button class="add-role" type="button">＋ 役割を追加</button><div class="box-actions"><button class="add-sibling" type="button">＋ 部署を追加</button><button class="add-child" type="button">＋ 下位部署を追加</button><button class="delete-node" type="button">✕ 削除</button></div></div><div class="node-children"></div></div></div><div class="tree-item"><div class="node-row"><div class="node-box dept-box"><div class="node-code">D-02</div><div class="box-name" contenteditable="true">開発部</div><div class="section-label">所属員 / members</div><ul class="member-list"><li><span contenteditable="true">氏名を入力</span><button class="remove-item" type="button" title="削除">×</button></li></ul><button class="add-member" type="button">＋ 所属員を追加</button><div class="section-label">役割 / roles</div><ul class="role-list"><li><span contenteditable="true">製品の設計・開発</span><button class="remove-item" type="button" title="削除">×</button></li><li><span contenteditable="true">品質管理</span><button class="remove-item" type="button" title="削除">×</button></li></ul><button class="add-role" type="button">＋ 役割を追加</button><div class="box-actions"><button class="add-sibling" type="button">＋ 部署を追加</button><button class="add-child" type="button">＋ 下位部署を追加</button><button class="delete-node" type="button">✕ 削除</button></div></div><div class="node-children"><div class="tree-item"><div class="node-row"><div class="node-box dept-box"><div class="node-code">D-04</div><div class="box-name" contenteditable="true">開発1課</div><div class="section-label">所属員 / members</div><ul class="member-list"><li><span contenteditable="true">氏名を入力</span><button class="remove-item" type="button" title="削除">×</button></li></ul><button class="add-member" type="button">＋ 所属員を追加</button><div class="section-label">役割 / roles</div><ul class="role-list"><li><span contenteditable="true">担当プロジェクトの推進</span><button class="remove-item" type="button" title="削除">×</button></li></ul><button class="add-role" type="button">＋ 役割を追加</button><div class="box-actions"><button class="add-sibling" type="button">＋ 部署を追加</button><button class="add-child" type="button">＋ 下位部署を追加</button><button class="delete-node" type="button">✕ 削除</button></div></div><div class="node-children"></div></div></div></div></div></div><div class="tree-item"><div class="node-row"><div class="node-box dept-box"><div class="node-code">D-03</div><div class="box-name" contenteditable="true">管理部</div><div class="section-label">所属員 / members</div><ul class="member-list"><li><span contenteditable="true">氏名を入力</span><button class="remove-item" type="button" title="削除">×</button></li></ul><button class="add-member" type="button">＋ 所属員を追加</button><div class="section-label">役割 / roles</div><ul class="role-list"><li><span contenteditable="true">経理・総務</span><button class="remove-item" type="button" title="削除">×</button></li><li><span contenteditable="true">人事労務</span><button class="remove-item" type="button" title="削除">×</button></li></ul><button class="add-role" type="button">＋ 役割を追加</button><div class="box-actions"><button class="add-sibling" type="button">＋ 部署を追加</button><button class="add-child" type="button">＋ 下位部署を追加</button><button class="delete-node" type="button">✕ 削除</button></div></div><div class="node-children"></div></div></div></div></div></div></div>
+  </div>
+
+</div>
+
+<script>
+let deptCounter = 0;
+function nextCode(){ deptCounter++; return 'D-' + String(deptCounter).padStart(2,'0'); }
+
+function memberLi(name){
+  return '<li><span contenteditable="true">'+name+'</span><button class="remove-item" type="button" title="削除">×</button></li>';
+}
+function roleLi(text){
+  return '<li><span contenteditable="true">'+text+'</span><button class="remove-item" type="button" title="削除">×</button></li>';
+}
+
+function createDeptNode(name, members, roles){
+  const item = document.createElement('div');
+  item.className = 'tree-item';
+  item.innerHTML =
+    '<div class="node-row">'+
+      '<div class="node-box dept-box">'+
+        '<div class="node-code">'+nextCode()+'</div>'+
+        '<div class="box-name" contenteditable="true">'+name+'</div>'+
+        '<div class="section-label">所属員 / members</div>'+
+        '<ul class="member-list">'+members.map(memberLi).join('')+'</ul>'+
+        '<button class="add-member" type="button">＋ 所属員を追加</button>'+
+        '<div class="section-label">役割 / roles</div>'+
+        '<ul class="role-list">'+roles.map(roleLi).join('')+'</ul>'+
+        '<button class="add-role" type="button">＋ 役割を追加</button>'+
+        '<div class="box-actions">'+
+          '<button class="add-sibling" type="button">＋ 部署を追加</button>'+
+          '<button class="add-child" type="button">＋ 下位部署を追加</button>'+
+          '<button class="delete-node" type="button">✕ 削除</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="node-children"></div>'+
+    '</div>';
+  return item;
+}
+
+function createRootNode(){
+  const item = document.createElement('div');
+  item.className = 'tree-item root';
+  item.innerHTML =
+    '<div class="node-row">'+
+      '<div class="node-box ceo-box">'+
+        '<div class="node-code">TOP</div>'+
+        '<div class="box-name" contenteditable="true">代表取締役</div>'+
+        '<div class="section-label">氏名 / name</div>'+
+        '<div class="ceo-name" contenteditable="true">氏名を入力</div>'+
+        '<div class="box-actions">'+
+          '<button class="add-child" type="button">＋ 部署を追加</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="node-children"></div>'+
+    '</div>';
+  return item;
+}
+
+const chartInner = document.getElementById('chart-inner');
+const svg = document.getElementById('connectors');
+
+function buildDefaultTree(){
+  deptCounter = 0;
+  Array.from(chartInner.querySelectorAll('.tree-item')).forEach(n=>n.remove());
+  const root = createRootNode();
+  chartInner.appendChild(root);
+  const rootChildren = root.querySelector(':scope > .node-row > .node-children');
+
+  const sales = createDeptNode('営業部', ['氏名を入力'], ['新規顧客の開拓','既存顧客のフォロー']);
+  const dev = createDeptNode('開発部', ['氏名を入力'], ['製品の設計・開発','品質管理']);
+  const admin = createDeptNode('管理部', ['氏名を入力'], ['経理・総務','人事労務']);
+  rootChildren.appendChild(sales);
+  rootChildren.appendChild(dev);
+  rootChildren.appendChild(admin);
+
+  const devChildren = dev.querySelector(':scope > .node-row > .node-children');
+  const devTeam = createDeptNode('開発1課', ['氏名を入力'], ['担当プロジェクトの推進']);
+  devChildren.appendChild(devTeam);
+}
+
+/* -------- events -------- */
+chartInner.addEventListener('click', function(e){
+  const t = e.target;
+
+  if(t.matches('.add-member')){
+    const list = t.closest('.node-box').querySelector('.member-list');
+    list.insertAdjacentHTML('beforeend', memberLi('氏名を入力'));
+    list.lastElementChild.querySelector('span').focus();
+  }
+  else if(t.matches('.add-role')){
+    const list = t.closest('.node-box').querySelector('.role-list');
+    list.insertAdjacentHTML('beforeend', roleLi('役割を入力'));
+    list.lastElementChild.querySelector('span').focus();
+  }
+  else if(t.matches('.remove-item')){
+    t.closest('li').remove();
+  }
+  else if(t.matches('.add-sibling')){
+    const item = t.closest('.tree-item');
+    const newNode = createDeptNode('新しい部署', ['氏名を入力'], ['役割を入力']);
+    item.after(newNode);
+  }
+  else if(t.matches('.add-child')){
+    const item = t.closest('.tree-item');
+    const childrenContainer = item.querySelector(':scope > .node-row > .node-children');
+    const newNode = createDeptNode('新しい部署', ['氏名を入力'], ['役割を入力']);
+    childrenContainer.appendChild(newNode);
+  }
+  else if(t.matches('.delete-node')){
+    const item = t.closest('.tree-item');
+    if(!item.classList.contains('root')) item.remove();
+  }
+  requestDraw();
+});
+
+chartInner.addEventListener('input', function(){ requestDraw(); });
+
+document.getElementById('reset-btn').addEventListener('click', function(){
+  if(confirm('編集内容をすべて破棄して初期テンプレートに戻しますか？')){
+    buildDefaultTree();
+    requestDraw();
+  }
+});
+
+/* -------- connector drawing -------- */
+let rafId;
+function requestDraw(){
+  cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(function(){ requestAnimationFrame(drawConnectors); });
+}
+
+function drawConnectors(){
+  const innerRect = chartInner.getBoundingClientRect();
+  const w = chartInner.scrollWidth, h = chartInner.scrollHeight;
+  svg.setAttribute('width', w);
+  svg.setAttribute('height', h);
+  svg.setAttribute('viewBox', '0 0 '+w+' '+h);
+  svg.innerHTML = '';
+
+  chartInner.querySelectorAll('.tree-item').forEach(function(item){
+    const box = item.querySelector(':scope > .node-row > .node-box');
+    const childrenContainer = item.querySelector(':scope > .node-row > .node-children');
+    if(!box || !childrenContainer) return;
+    const boxRect = box.getBoundingClientRect();
+    const x1 = boxRect.right - innerRect.left;
+    const y1 = boxRect.top + boxRect.height/2 - innerRect.top;
+
+    childrenContainer.querySelectorAll(':scope > .tree-item').forEach(function(kid){
+      const kidBox = kid.querySelector(':scope > .node-row > .node-box');
+      if(!kidBox) return;
+      const kidRect = kidBox.getBoundingClientRect();
+      const x2 = kidRect.left - innerRect.left;
+      const y2 = kidRect.top + kidRect.height/2 - innerRect.top;
+      const midX = x1 + (x2-x1)/2;
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d', 'M '+x1+' '+y1+' C '+midX+' '+y1+', '+midX+' '+y2+', '+x2+' '+y2);
+      path.setAttribute('class','connector-path');
+      svg.appendChild(path);
+
+      [[x1,y1],[x2,y2]].forEach(function(pt){
+        const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        c.setAttribute('cx', pt[0]); c.setAttribute('cy', pt[1]); c.setAttribute('r', 3);
+        c.setAttribute('class','connector-joint');
+        svg.appendChild(c);
+      });
+    });
+  });
+}
+
+/* -------- init -------- */
+document.getElementById('doc-date').textContent = new Date().toLocaleDateString('ja-JP');
+buildDefaultTree();
+window.addEventListener('resize', requestDraw);
+document.fonts.ready.then(requestDraw);
+requestDraw();
+setTimeout(requestDraw, 300);
+</script>
+
+
+</body></html>
